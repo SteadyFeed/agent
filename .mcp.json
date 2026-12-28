@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "steadyfeed": {
+      "type": "http",
+      "url": "https://steadyfeed.app/api/mcp"
+    }
+  }
+}

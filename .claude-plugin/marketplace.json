@@ -1,0 +1,12 @@
+{
+  "name": "steadyfeed",
+  "owner": { "name": "SteadyFeed", "email": "hello@steadyfeed.ai" },
+  "description": "SteadyFeed's plugin for Claude Code and Codex: run a brand's Instagram from your coding agent.",
+  "plugins": [
+    {
+      "name": "steadyfeed",
+      "source": "./",
+      "description": "Run a brand's Instagram from Claude Code or Codex: SteadyFeed writes, designs, checks and schedules the posts."
+    }
+  ]
+}

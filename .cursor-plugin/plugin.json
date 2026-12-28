@@ -1,0 +1,11 @@
+{
+  "name": "steadyfeed",
+  "displayName": "SteadyFeed",
+  "version": "1.0.0",
+  "description": "Run a brand's Instagram from Cursor. Send an idea or a finished post, and SteadyFeed writes, designs, checks and schedules it in the brand's voice and look.",
+  "author": { "name": "SteadyFeed", "email": "hello@steadyfeed.ai" },
+  "homepage": "https://steadyfeed.ai/agents/cursor",
+  "repository": "https://github.com/steadyfeed/agent",
+  "license": "MIT",
+  "keywords": ["instagram", "social media", "marketing", "mcp"]
+}

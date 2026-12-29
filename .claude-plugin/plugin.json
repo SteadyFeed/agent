@@ -1,6 +1,6 @@
 {
   "name": "steadyfeed",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run a brand's Instagram from Claude Code or Codex. Send an idea, a photo or a finished post, and SteadyFeed writes, designs, checks and schedules it in the brand's voice and look.",
   "author": {
     "name": "SteadyFeed",

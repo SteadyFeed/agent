@@ -95,7 +95,8 @@ curl -s https://api.steadyfeed.app/v1/sets \
 
 All of these work on a post by its id, run the same checks and plan limits as SteadyFeed's own chat, and answer with what changed:
 
-- `POST /posts/POST_ID/reel` with `{"kind":"best"}`: turns the slides into a Reel in the background (a minute or a few). `kind` is `best` (a talking Reel for a story, else a brand Reel), `talking` (a voice over footage and a beat), `host` (the brand's host telling it) or `brand` (a generated clip). `GET /posts/POST_ID` shows the video when it's ready. Video comes with plans that include it.
+- `POST /posts/POST_ID/reel` with `{"kind":"best"}`: turns the slides into a Reel in the background (a minute or a few). `kind` is `best` (a talking Reel for a story, else a brand Reel), `talking` (a voice over footage and a beat), `host` (the brand's host telling it) or `brand` (a generated clip). `GET /posts/POST_ID` shows it under `reel` when it's ready. Video comes with plans that include it.
+- `POST /posts/POST_ID/reel-fix` with `{"at":"0:12","note":"say seven, not six"}`: changes that one moment of the Reel and leaves the rest as it is, in the background. `at` is seconds or a time; put what should change in the person's words. `GET /posts/POST_ID` shows a higher `reel.version` when it's in, or `reel.last_fix` says why it couldn't be made. Send one fix at a time per post. `reel.can_fix` says whether this Reel can be fixed. The version before is kept.
 - `POST /posts/POST_ID/pictures` with `{"cover":true}` for only a new AI cover, or `{}` for new AI pictures behind every slide. Counts against the plan's monthly pictures.
 - `POST /posts/POST_ID/product-photo` with `{"product":"Nike Alphafly 4","slide":1}`: a real photo of a named product from the web, the maker's own first, credited on the picture and in the caption.
 - `POST /posts/POST_ID/edit` with `{"note":"darker cover, logo off","slide":1}`: how slides look (layout, word size and place, colors, font, logo, page numbers, photo darkness and zoom). Leave out `slide` for every slide. To change the words, `PATCH` the post.
@@ -148,12 +149,12 @@ When the person says something lasting (new hours, a price, an offer, something 
 
 ## Other things
 
-- `GET /brand`: the brand's name, Instagram, website, topics, time zone and plan.
+- `GET /brand`: the brand's name, Instagram, website, topics, time zone and plan. When `setup_finished` is false, pass on `finish_setup` to the person once, and carry on with what they tell you.
 - `POST /contacts` with `email`, `name`, `phone`, `instagram`, `note`: add someone to Contacts.
 - `GET /contacts?updated_since=ISO`, `PATCH /contacts/CONTACT_ID` with `stage`, `tags`, `notes`, `follow_up_on`.
 
 ## MCP tool names
 
-The same abilities as MCP tools: `brand_info`, `list_brands`, `list_posts`, `get_post`, `add_drop`, `get_drop`, `answer_drop`, `schedule_post`, `schedule_set`, `get_set`, `save_to_library`, `upload_link`, `update_post`, `hold_post`, `approve_post` (keys that may post on their own), `request_changes`, `send_for_review`, `make_reel`, `make_pictures`, `product_photo`, `edit_slides`, `set_look`, `make_logo`, `start_campaign`, `plan_media`, `find_moments` (a preview: long footage to Reels and a short series), `get_plans`, `edit_plan`, `week_plan`, `results`, `remember`, `comment_dms`, `add_contact`, `list_contacts`, `update_contact`.
+The same abilities as MCP tools: `brand_info`, `list_brands`, `list_posts`, `get_post`, `add_drop`, `get_drop`, `answer_drop`, `schedule_post`, `schedule_set`, `get_set`, `save_to_library`, `upload_link`, `update_post`, `hold_post`, `approve_post` (keys that may post on their own), `request_changes`, `send_for_review`, `make_reel`, `fix_reel`, `make_pictures`, `product_photo`, `edit_slides`, `set_look`, `make_logo`, `start_campaign`, `plan_media`, `find_moments` (a preview: long footage to Reels and a short series), `get_plans`, `edit_plan`, `week_plan`, `results`, `remember`, `comment_dms`, `add_contact`, `list_contacts`, `update_contact`.
 
 Full description: https://steadyfeed.app/openapi.json
